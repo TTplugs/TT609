@@ -14,7 +14,7 @@
     mod:brand "TTLab" ;
     mod:label "TT609" ;
     lv2:minorVersion 0 ;
-    lv2:microVersion 1 ;
+    lv2:microVersion 2 ;
     lv2:optionalFeature lv2:hardRTCapable ;
     lv2:port
         [
@@ -54,11 +54,11 @@
         [
             a lv2:InputPort, lv2:ControlPort ;
             lv2:index 5 ;
-            lv2:symbol "comp_threshold_db" ;
-            lv2:name "Comp Threshold" ;
+            lv2:symbol "comp_threshold_dbu" ;
+            lv2:name "Comp Threshold (dBu)" ;
             lv2:default -12.0 ;
-            lv2:minimum -40.0 ;
-            lv2:maximum 0.0 ;
+            lv2:minimum -20.0 ;
+            lv2:maximum 10.0 ;
             units:unit units:db
         ] ,
         [
@@ -85,23 +85,24 @@
             lv2:minimum 0 ;
             lv2:maximum 1 ;
             lv2:portProperty lv2:integer ;
-            lv2:scalePoint [ rdfs:label "Slow" ; rdf:value 0 ] ;
-            lv2:scalePoint [ rdfs:label "Fast" ; rdf:value 1 ]
+            lv2:scalePoint [ rdfs:label "Slow 6ms" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "Fast 3ms" ; rdf:value 1 ]
         ] ,
         [
             a lv2:InputPort, lv2:ControlPort ;
             lv2:index 8 ;
             lv2:symbol "comp_release_mode" ;
             lv2:name "Comp Recovery" ;
-            lv2:default 3 ;
+            lv2:default 2 ;
             lv2:minimum 0 ;
-            lv2:maximum 4 ;
+            lv2:maximum 5 ;
             lv2:portProperty lv2:integer ;
             lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 0 ] ;
-            lv2:scalePoint [ rdfs:label "200 ms" ; rdf:value 1 ] ;
-            lv2:scalePoint [ rdfs:label "400 ms" ; rdf:value 2 ] ;
-            lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 3 ] ;
-            lv2:scalePoint [ rdfs:label "Auto" ; rdf:value 4 ]
+            lv2:scalePoint [ rdfs:label "400 ms" ; rdf:value 1 ] ;
+            lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 2 ] ;
+            lv2:scalePoint [ rdfs:label "1500 ms" ; rdf:value 3 ] ;
+            lv2:scalePoint [ rdfs:label "a1 (auto)" ; rdf:value 4 ] ;
+            lv2:scalePoint [ rdfs:label "a2 (auto)" ; rdf:value 5 ]
         ] ,
         [
             a lv2:InputPort, lv2:ControlPort ;
@@ -110,17 +111,17 @@
             lv2:name "Comp Makeup" ;
             lv2:default 0.0 ;
             lv2:minimum 0.0 ;
-            lv2:maximum 24.0 ;
+            lv2:maximum 20.0 ;
             units:unit units:db
         ] ,
         [
             a lv2:InputPort, lv2:ControlPort ;
             lv2:index 10 ;
-            lv2:symbol "limit_threshold_db" ;
-            lv2:name "Limit Threshold" ;
-            lv2:default -1.0 ;
-            lv2:minimum -12.0 ;
-            lv2:maximum 12.0 ;
+            lv2:symbol "limit_threshold_dbu" ;
+            lv2:name "Limit Threshold (dBu)" ;
+            lv2:default 8.0 ;
+            lv2:minimum 4.0 ;
+            lv2:maximum 15.0 ;
             units:unit units:db
         ] ,
         [
@@ -130,13 +131,14 @@
             lv2:name "Limit Recovery" ;
             lv2:default 2 ;
             lv2:minimum 0 ;
-            lv2:maximum 4 ;
+            lv2:maximum 5 ;
             lv2:portProperty lv2:integer ;
             lv2:scalePoint [ rdfs:label "50 ms" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 1 ] ;
             lv2:scalePoint [ rdfs:label "200 ms" ; rdf:value 2 ] ;
             lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 3 ] ;
-            lv2:scalePoint [ rdfs:label "Auto" ; rdf:value 4 ]
+            lv2:scalePoint [ rdfs:label "a1 (auto)" ; rdf:value 4 ] ;
+            lv2:scalePoint [ rdfs:label "a2 (auto)" ; rdf:value 5 ]
         ] ,
         [
             a lv2:InputPort, lv2:ControlPort ;
@@ -204,4 +206,16 @@
             lv2:minimum 0 ;
             lv2:maximum 1 ;
             lv2:portProperty lv2:integer, lv2:toggled
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 19 ;
+            lv2:symbol "limit_attack_mode" ;
+            lv2:name "Limit Attack" ;
+            lv2:default 0 ;
+            lv2:minimum 0 ;
+            lv2:maximum 1 ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Slow 4ms" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "Fast 2ms" ; rdf:value 1 ]
         ] .
