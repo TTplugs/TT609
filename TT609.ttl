@@ -1,0 +1,207 @@
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix mod:  <http://moddevices.com/ns/mod#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+
+<urn:asier:lv2:tt609>
+    a lv2:Plugin, lv2:CompressorPlugin ;
+    doap:name "TT609" ;
+    doap:license "GPL-2.0-only" ;
+    doap:maintainer [ foaf:name "TTLab" ] ;
+    mod:brand "TTLab" ;
+    mod:label "TT609" ;
+    lv2:minorVersion 0 ;
+    lv2:microVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port
+        [
+            a lv2:InputPort, lv2:AudioPort ;
+            lv2:index 0 ;
+            lv2:symbol "in_l" ;
+            lv2:name "Input L"
+        ] ,
+        [
+            a lv2:InputPort, lv2:AudioPort ;
+            lv2:index 1 ;
+            lv2:symbol "in_r" ;
+            lv2:name "Input R"
+        ] ,
+        [
+            a lv2:OutputPort, lv2:AudioPort ;
+            lv2:index 2 ;
+            lv2:symbol "out_l" ;
+            lv2:name "Output L"
+        ] ,
+        [
+            a lv2:OutputPort, lv2:AudioPort ;
+            lv2:index 3 ;
+            lv2:symbol "out_r" ;
+            lv2:name "Output R"
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 4 ;
+            lv2:symbol "input_trim_db" ;
+            lv2:name "Input Trim" ;
+            lv2:default 0.0 ;
+            lv2:minimum -18.0 ;
+            lv2:maximum 18.0 ;
+            units:unit units:db
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 5 ;
+            lv2:symbol "comp_threshold_db" ;
+            lv2:name "Comp Threshold" ;
+            lv2:default -12.0 ;
+            lv2:minimum -40.0 ;
+            lv2:maximum 0.0 ;
+            units:unit units:db
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 6 ;
+            lv2:symbol "comp_ratio_mode" ;
+            lv2:name "Comp Ratio" ;
+            lv2:default 1 ;
+            lv2:minimum 0 ;
+            lv2:maximum 4 ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "1.5:1" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "2:1" ; rdf:value 1 ] ;
+            lv2:scalePoint [ rdfs:label "3:1" ; rdf:value 2 ] ;
+            lv2:scalePoint [ rdfs:label "4:1" ; rdf:value 3 ] ;
+            lv2:scalePoint [ rdfs:label "6:1" ; rdf:value 4 ]
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 7 ;
+            lv2:symbol "comp_attack_mode" ;
+            lv2:name "Comp Attack" ;
+            lv2:default 0 ;
+            lv2:minimum 0 ;
+            lv2:maximum 1 ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "Slow" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "Fast" ; rdf:value 1 ]
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 8 ;
+            lv2:symbol "comp_release_mode" ;
+            lv2:name "Comp Recovery" ;
+            lv2:default 3 ;
+            lv2:minimum 0 ;
+            lv2:maximum 4 ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "200 ms" ; rdf:value 1 ] ;
+            lv2:scalePoint [ rdfs:label "400 ms" ; rdf:value 2 ] ;
+            lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 3 ] ;
+            lv2:scalePoint [ rdfs:label "Auto" ; rdf:value 4 ]
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 9 ;
+            lv2:symbol "comp_makeup_db" ;
+            lv2:name "Comp Makeup" ;
+            lv2:default 0.0 ;
+            lv2:minimum 0.0 ;
+            lv2:maximum 24.0 ;
+            units:unit units:db
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 10 ;
+            lv2:symbol "limit_threshold_db" ;
+            lv2:name "Limit Threshold" ;
+            lv2:default -1.0 ;
+            lv2:minimum -12.0 ;
+            lv2:maximum 12.0 ;
+            units:unit units:db
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 11 ;
+            lv2:symbol "limit_release_mode" ;
+            lv2:name "Limit Recovery" ;
+            lv2:default 2 ;
+            lv2:minimum 0 ;
+            lv2:maximum 4 ;
+            lv2:portProperty lv2:integer ;
+            lv2:scalePoint [ rdfs:label "50 ms" ; rdf:value 0 ] ;
+            lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 1 ] ;
+            lv2:scalePoint [ rdfs:label "200 ms" ; rdf:value 2 ] ;
+            lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 3 ] ;
+            lv2:scalePoint [ rdfs:label "Auto" ; rdf:value 4 ]
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 12 ;
+            lv2:symbol "sc_hpf_hz" ;
+            lv2:name "SC HPF" ;
+            lv2:default 60.0 ;
+            lv2:minimum 20.0 ;
+            lv2:maximum 220.0 ;
+            units:unit units:hz
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 13 ;
+            lv2:symbol "stereo_link" ;
+            lv2:name "Stereo Link" ;
+            lv2:default 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:maximum 1.0
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 14 ;
+            lv2:symbol "drive" ;
+            lv2:name "Diode Drive" ;
+            lv2:default 0.35 ;
+            lv2:minimum 0.0 ;
+            lv2:maximum 1.0
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 15 ;
+            lv2:symbol "mix" ;
+            lv2:name "Mix" ;
+            lv2:default 1.0 ;
+            lv2:minimum 0.0 ;
+            lv2:maximum 1.0
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 16 ;
+            lv2:symbol "output_trim_db" ;
+            lv2:name "Output Trim" ;
+            lv2:default 0.0 ;
+            lv2:minimum -18.0 ;
+            lv2:maximum 18.0 ;
+            units:unit units:db
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 17 ;
+            lv2:symbol "comp_enable" ;
+            lv2:name "Comp Enable" ;
+            lv2:default 1 ;
+            lv2:minimum 0 ;
+            lv2:maximum 1 ;
+            lv2:portProperty lv2:integer, lv2:toggled
+        ] ,
+        [
+            a lv2:InputPort, lv2:ControlPort ;
+            lv2:index 18 ;
+            lv2:symbol "limit_enable" ;
+            lv2:name "Limit Enable" ;
+            lv2:default 1 ;
+            lv2:minimum 0 ;
+            lv2:maximum 1 ;
+            lv2:portProperty lv2:integer, lv2:toggled
+        ] .
