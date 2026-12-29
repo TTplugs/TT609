@@ -5,6 +5,7 @@
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix s24: <https://islaelectronics.com/ns/s2400#> .
 
 <urn:asier:lv2:tt609>
     a lv2:Plugin, lv2:CompressorPlugin ;
@@ -46,6 +47,7 @@
             lv2:index 4 ;
             lv2:symbol "input_trim_db" ;
             lv2:name "Input Trim" ;
+            lv2:shortName "Input" ;
             lv2:default 0.0 ;
             lv2:minimum -18.0 ;
             lv2:maximum 18.0 ;
@@ -56,6 +58,9 @@
             lv2:index 5 ;
             lv2:symbol "comp_threshold_dbu" ;
             lv2:name "Comp Threshold (dBu)" ;
+            lv2:shortName "CThres" ;
+            s24:graphic s24:compressor ;
+            s24:role s24:threshold ;
             lv2:default -12.0 ;
             lv2:minimum -20.0 ;
             lv2:maximum 10.0 ;
@@ -66,10 +71,11 @@
             lv2:index 6 ;
             lv2:symbol "comp_ratio_mode" ;
             lv2:name "Comp Ratio" ;
+            lv2:shortName "CRatio" ;
             lv2:default 1 ;
             lv2:minimum 0 ;
             lv2:maximum 4 ;
-            lv2:portProperty lv2:integer ;
+            lv2:portProperty lv2:integer, lv2:enumeration ;
             lv2:scalePoint [ rdfs:label "1.5:1" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "2:1" ; rdf:value 1 ] ;
             lv2:scalePoint [ rdfs:label "3:1" ; rdf:value 2 ] ;
@@ -81,10 +87,11 @@
             lv2:index 7 ;
             lv2:symbol "comp_attack_mode" ;
             lv2:name "Comp Attack" ;
+            lv2:shortName "CAtk" ;
             lv2:default 0 ;
             lv2:minimum 0 ;
             lv2:maximum 1 ;
-            lv2:portProperty lv2:integer ;
+            lv2:portProperty lv2:integer, lv2:enumeration ;
             lv2:scalePoint [ rdfs:label "Slow 6ms" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "Fast 3ms" ; rdf:value 1 ]
         ] ,
@@ -93,10 +100,11 @@
             lv2:index 8 ;
             lv2:symbol "comp_release_mode" ;
             lv2:name "Comp Recovery" ;
+            lv2:shortName "CRec" ;
             lv2:default 2 ;
             lv2:minimum 0 ;
             lv2:maximum 5 ;
-            lv2:portProperty lv2:integer ;
+            lv2:portProperty lv2:integer, lv2:enumeration ;
             lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "400 ms" ; rdf:value 1 ] ;
             lv2:scalePoint [ rdfs:label "800 ms" ; rdf:value 2 ] ;
@@ -109,6 +117,7 @@
             lv2:index 9 ;
             lv2:symbol "comp_makeup_db" ;
             lv2:name "Comp Makeup" ;
+            lv2:shortName "Makeup" ;
             lv2:default 0.0 ;
             lv2:minimum 0.0 ;
             lv2:maximum 20.0 ;
@@ -119,6 +128,7 @@
             lv2:index 10 ;
             lv2:symbol "limit_threshold_dbu" ;
             lv2:name "Limit Threshold (dBu)" ;
+            lv2:shortName "LThres" ;
             lv2:default 8.0 ;
             lv2:minimum 4.0 ;
             lv2:maximum 15.0 ;
@@ -129,10 +139,11 @@
             lv2:index 11 ;
             lv2:symbol "limit_release_mode" ;
             lv2:name "Limit Recovery" ;
+            lv2:shortName "LRec" ;
             lv2:default 2 ;
             lv2:minimum 0 ;
             lv2:maximum 5 ;
-            lv2:portProperty lv2:integer ;
+            lv2:portProperty lv2:integer, lv2:enumeration ;
             lv2:scalePoint [ rdfs:label "50 ms" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "100 ms" ; rdf:value 1 ] ;
             lv2:scalePoint [ rdfs:label "200 ms" ; rdf:value 2 ] ;
@@ -145,6 +156,9 @@
             lv2:index 12 ;
             lv2:symbol "sc_hpf_hz" ;
             lv2:name "SC HPF" ;
+            lv2:shortName "SC-HP" ;
+            s24:graphic s24:highPass ;
+            s24:role s24:cutoff ;
             lv2:default 60.0 ;
             lv2:minimum 20.0 ;
             lv2:maximum 220.0 ;
@@ -155,6 +169,7 @@
             lv2:index 13 ;
             lv2:symbol "stereo_link" ;
             lv2:name "Stereo Link" ;
+            lv2:shortName "Link" ;
             lv2:default 1.0 ;
             lv2:minimum 0.0 ;
             lv2:maximum 1.0
@@ -164,6 +179,9 @@
             lv2:index 14 ;
             lv2:symbol "drive" ;
             lv2:name "Diode Drive" ;
+            lv2:shortName "Drive" ;
+            s24:graphic s24:saturation ;
+            s24:role s24:drive ;
             lv2:default 0.35 ;
             lv2:minimum 0.0 ;
             lv2:maximum 1.0
@@ -173,6 +191,7 @@
             lv2:index 15 ;
             lv2:symbol "mix" ;
             lv2:name "Mix" ;
+            lv2:shortName "Mix" ;
             lv2:default 1.0 ;
             lv2:minimum 0.0 ;
             lv2:maximum 1.0
@@ -182,6 +201,7 @@
             lv2:index 16 ;
             lv2:symbol "output_trim_db" ;
             lv2:name "Output Trim" ;
+            lv2:shortName "Output" ;
             lv2:default 0.0 ;
             lv2:minimum -18.0 ;
             lv2:maximum 18.0 ;
@@ -192,6 +212,7 @@
             lv2:index 17 ;
             lv2:symbol "comp_enable" ;
             lv2:name "Comp Enable" ;
+            lv2:shortName "CompOn" ;
             lv2:default 1 ;
             lv2:minimum 0 ;
             lv2:maximum 1 ;
@@ -202,6 +223,7 @@
             lv2:index 18 ;
             lv2:symbol "limit_enable" ;
             lv2:name "Limit Enable" ;
+            lv2:shortName "LimOn" ;
             lv2:default 1 ;
             lv2:minimum 0 ;
             lv2:maximum 1 ;
@@ -212,10 +234,11 @@
             lv2:index 19 ;
             lv2:symbol "limit_attack_mode" ;
             lv2:name "Limit Attack" ;
+            lv2:shortName "LAtk" ;
             lv2:default 0 ;
             lv2:minimum 0 ;
             lv2:maximum 1 ;
-            lv2:portProperty lv2:integer ;
+            lv2:portProperty lv2:integer, lv2:enumeration ;
             lv2:scalePoint [ rdfs:label "Slow 4ms" ; rdf:value 0 ] ;
             lv2:scalePoint [ rdfs:label "Fast 2ms" ; rdf:value 1 ]
         ] .
