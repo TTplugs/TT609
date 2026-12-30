@@ -1,0 +1,118 @@
+neoriginal
+S24 START
+BEGIN TT609
+RUN TT609 48000 0 0 0.30075923 0.30358768 7744
+RUN TT609 44100 0 0 0.29963934 0.29963934 4672
+CURVE 48000 0 step 6.45425 gr 2.66882 err 0.26940125 mono 0 attack -0.021
+CURVE 48000 1 step 0.59363 gr 12.79589 err 0 mono 0 attack -0.021
+CURVE 48000 2 step 5.06893 gr 9.06119 err 0 mono 0 attack -0.021
+CURVE 48000 3 step 4.43180 gr 12.01175 err 0 mono 0 attack -0.021
+CURVE 48000 4 step 3.44365 gr 15.56178 err 0 mono 0 attack -0.021
+CURVE 48000 5 step 2.83352 gr 17.53424 err 0 mono 0 attack -0.021
+CURVE 48000 6 step 2.15877 gr 19.61944 err 0 mono 0 attack -0.021
+CURVE 48000 7 step 0.00000 gr -3.07868 err 0 mono 0 attack -0.021
+CURVE 48000 8 step -6.56340 gr 7.02792 err 0 mono 0 attack -0.021
+AUTO 48000 9 4.8758
+AUTO 48000 10 5.0495
+AUTO 48000 11 5.3553
+AUTO 48000 12 5.5620
+AUTO 48000 13 7.7447
+AUTO 48000 14 7.8378
+AUTO 48000 15 7.9440
+AUTO 48000 16 8.0445
+CURVE 48000 17 step 4.11899 gr 9.48849 err 0 mono 0 attack -0.021
+CURVE 48000 18 step 4.36873 gr 11.42228 err 0 mono 0 attack -0.021
+CURVE 48000 19 step 0.99936 gr 11.76847 err 0 mono 0.010360241 attack -0.021
+CURVE 48000 20 step 1.34134 gr 0.77326 err 0 mono 0 attack -0.021
+CURVE 48000 21 step 1.91496 gr 8.34105 err 0 mono 0 attack -0.021
+CURVE 48000 22 step 1.92451 gr 9.78248 err 0 mono 0 attack -0.021
+CURVE 48000 23 step 2.71563 gr 17.77874 err 0 mono 0 attack -0.021
+CURVE 48000 24 step -0.00002 gr 12.79589 err 0 mono 0 attack 4.729
+CURVE 48000 25 step -0.00002 gr 12.79593 err 0 mono 0 attack 3.208
+CURVE 48000 26 step -0.00000 gr 11.98221 err 0 mono 0 attack 8.729
+CURVE 48000 27 step -0.00000 gr 12.01175 err 0 mono 0 attack 5.229
+CURVE 48000 28 step 11.20438 gr 1.91433 err 0.39002255 mono 0 attack -0.021
+S24 DONE 1 0
+
+ne609final
+S24 START
+BEGIN TT609
+RUN TT609 48000 0 0 0.15110937 0.15303224 7744
+RUN TT609 44100 0 0 0.14982624 0.14982624 4672
+CURVE 48000 0 step 10.00000 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 48000 1 step 0.00005 gr 15.99991 err 0 mono 0 attack 0.000
+CURVE 48000 2 step 6.66664 gr 10.64469 err 0 mono 0 attack 0.000
+CURVE 48000 3 step 4.99994 gr 15.96706 err 0 mono 0 attack 0.000
+CURVE 48000 4 step 3.33329 gr 21.28939 err 0 mono 0 attack 0.000
+CURVE 48000 5 step 2.49991 gr 23.95057 err 0 mono 0 attack 0.000
+CURVE 48000 6 step 1.66657 gr 26.61175 err 0 mono 0 attack 0.000
+CURVE 48000 7 step 0.00000 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 48000 8 step -9.99995 gr 15.99991 err 0 mono 0 attack 0.000
+AUTO 48000 9 2.0209
+AUTO 48000 10 11.5800
+AUTO 48000 11 1.2637
+AUTO 48000 12 10.1307
+AUTO 48000 13 1.5059
+AUTO 48000 14 12.1794
+AUTO 48000 15 0.9339
+AUTO 48000 16 10.6430
+CURVE 48000 17 step 5.01153 gr 10.50494 err 0 mono 0 attack 0.000
+CURVE 48000 18 step 5.00461 gr 14.03738 err 0 mono 0 attack 0.000
+CURVE 48000 19 step 4.76207 gr 17.34534 err 0 mono 0 attack 0.000
+CURVE 48000 20 step 10.00000 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 48000 21 step 4.93328 gr 13.37986 err 0 mono 0 attack 0.000
+CURVE 48000 22 step 3.58542 gr 17.35707 err 0 mono 0 attack 0.000
+CURVE 48000 23 step 1.85087 gr 24.29397 err 0 mono 0 attack 0.000
+CURVE 48000 24 step 0.00000 gr 15.99991 err 0 mono 0 attack 4.083
+CURVE 48000 25 step 0.00000 gr 15.99996 err 0 mono 0 attack 2.083
+CURVE 48000 26 step 0.00028 gr 15.92252 err 0 mono 0 attack 5.896
+CURVE 48000 27 step 0.00001 gr 15.96706 err 0 mono 0 attack 3.021
+CURVE 48000 28 step 22.17621 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 44100 0 step 9.98438 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 44100 1 step -0.01494 gr 15.99765 err 0 mono 0 attack 0.000
+CURVE 44100 2 step 6.65106 gr 10.64889 err 0 mono 0 attack 0.000
+CURVE 44100 3 step 4.98437 gr 15.97335 err 0 mono 0 attack 0.000
+CURVE 44100 4 step 3.31774 gr 21.29777 err 0 mono 0 attack 0.000
+CURVE 44100 5 step 2.48436 gr 23.96001 err 0 mono 0 attack 0.000
+CURVE 44100 6 step 1.65103 gr 26.62224 err 0 mono 0 attack 0.000
+CURVE 44100 7 step -0.01562 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 44100 8 step -10.01494 gr 15.99765 err 0 mono 0 attack 0.000
+AUTO 44100 9 1.9269
+AUTO 44100 10 11.6024
+AUTO 44100 11 1.2128
+AUTO 44100 12 10.3927
+AUTO 44100 13 2.1426
+AUTO 44100 14 12.2654
+AUTO 44100 15 1.3504
+AUTO 44100 16 10.9948
+CURVE 44100 17 step 4.99265 gr 10.50000 err 0 mono 0 attack 0.000
+CURVE 44100 18 step 4.98218 gr 14.03475 err 0 mono 0 attack 0.000
+CURVE 44100 19 step 4.73132 gr 17.24938 err 0 mono 0 attack 0.000
+CURVE 44100 20 step 9.98438 gr -0.00000 err 0 mono 0 attack 0.000
+CURVE 44100 21 step 4.96999 gr 13.27919 err 0 mono 0 attack 0.000
+CURVE 44100 22 step 3.52031 gr 17.34379 err 0 mono 0 attack 0.000
+CURVE 44100 23 step 1.75745 gr 24.29150 err 0 mono 0 attack 0.000
+CURVE 44100 24 step -0.01587 gr 15.99765 err 0 mono 0 attack 4.082
+CURVE 44100 25 step -0.01566 gr 15.99864 err 0 mono 0 attack 2.086
+CURVE 44100 26 step -0.01566 gr 15.92053 err 0 mono 0 attack 5.896
+CURVE 44100 27 step -0.01565 gr 15.97335 err 0 mono 0 attack 3.016
+CURVE 44100 28 step 22.01947 gr -0.00000 err 0 mono 0 attack 0.000
+S24 DONE 1 0
+
+necolor2
+S24 START
+BEGIN TT609
+COLOR 0 residual 0.0197496 percent
+COLOR 1 residual 0.0311532 percent
+COLOR 2 residual 0.3875327 percent
+COLOR 3 residual 0.0000150 percent
+COLOR 4 residual 0.1192697 percent
+COLOR 5 residual 3.9351292 percent
+INPLACE TT609 0
+S24 DONE 1 0
+
+nememfinal
+S24 START
+BEGIN TT609
+MEMTEST TT609 1
+S24 DONE 1 0

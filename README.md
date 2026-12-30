@@ -1,52 +1,24 @@
-WIP
+# TT609 · LV2 para S2400
 
-# TT609
+Compresor y limitador estéreo con recuperación automática de dos tiempos, mezcla seca directa y transiciones suaves de activación.
 
-TT609 is a no-GUI LV2 stereo compressor/limiter inspired by the Neve 33609/N topology.
+[Panel y prueba de escucha](docs/TT609.md) · [Mediciones R1](docs/TT609-resultados.txt)
 
-Current fidelity-oriented model:
-- Compressor + limiter in series
-- Program-dependent auto recovery (`a1`, `a2`) with dual-stage envelope
-- 33609-style attack/recovery timing families
-- Slow compressor attack sidechain behavior with additional 100 Hz HPF
-- Diode-style nonlinearity and dynamic color
+> La respuesta dinámica ha cambiado. Prueba los ajustes guardados en una copia del proyecto.
 
-## Build (ARM64 VM)
+## Compilación e instalación
 
-```bash
-make clean
-make
-make check
+En Linux ARM64 con GNU Make, GCC, G++, pkg-config y las cabeceras de desarrollo LV2, ejecuta desde una copia limpia del repositorio
+
+```sh
+make -j1 all
 ```
 
-## S2400 Deploy
+Las carpetas `.lv2` se encuentran en la raíz del proyecto. Copia al directorio de plugins de la tarjeta la carpeta de cada plugin que quieras probar con su biblioteca `.so`, `manifest.ttl` y el otro archivo `.ttl`. Guarda la versión anterior fuera de la ruta de búsqueda para evitar duplicar la URI. Vuelve a escanear los plugins y empieza con el volumen bajo.
 
-```bash
-scp -r TT609.lv2 root@[IP]:/path/to/lv2/
-```
+## Comprobaciones
 
-## Port List (Exact Order)
-
-1. `0`  `in_l` (audio in L)
-2. `1`  `in_r` (audio in R)
-3. `2`  `out_l` (audio out L)
-4. `3`  `out_r` (audio out R)
-5. `4`  `input_trim_db` (-18..18 dB)
-6. `5`  `comp_threshold_dbu` (-20..10 dBu, 2 dB quantized)
-7. `6`  `comp_ratio_mode` (0..4 => 1.5:1, 2:1, 3:1, 4:1, 6:1)
-8. `7`  `comp_attack_mode` (0 slow 6 ms, 1 fast 3 ms)
-9. `8`  `comp_release_mode` (0..5 => 100, 400, 800, 1500, a1, a2)
-10. `9`  `comp_makeup_db` (0..20 dB, 2 dB quantized)
-11. `10` `limit_threshold_dbu` (4..15 dBu, 0.5 dB quantized)
-12. `11` `limit_release_mode` (0..5 => 50, 100, 200, 800, a1, a2)
-13. `12` `sc_hpf_hz` (20..220 Hz)
-14. `13` `stereo_link` (0..1)
-15. `14` `drive` (0..1)
-16. `15` `mix` (0..1)
-17. `16` `output_trim_db` (-18..18 dB)
-18. `17` `comp_enable` (0/1)
-19. `18` `limit_enable` (0/1)
-20. `19` `limit_attack_mode` (0 slow 4 ms, 1 fast 2 ms)
+Los binarios ARM64 de R1 se probaron en QEMU a 44,1 y 48 kHz. Las guías recogen los ajustes de escucha y las mediciones. Queda por comprobar el panel, el sonido y el consumo de CPU en la S2400 física.
 
 ## Starting Presets (Manual)
 
@@ -62,3 +34,5 @@ scp -r TT609.lv2 root@[IP]:/path/to/lv2/
   - `comp_ratio_mode=4`, `comp_attack_mode=1`, `comp_release_mode=5`
   - `comp_threshold_dbu=-16`, `comp_makeup_db=6`
   - `limit_attack_mode=1`, `limit_release_mode=4`, `limit_threshold_dbu=6`
+
+[README de la versión anterior](https://github.com/TTplugs/TT609/blob/e67a02eb016c61a066db285b9e12f3bbf5c52ef7/README.md)
