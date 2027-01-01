@@ -6,6 +6,14 @@ Stereo compressor and limiter inspired by the 33609, with dual-stage automatic r
 
 > The dynamics response has changed. Check saved settings on a copy of your project.
 
+## S2400 CPU1
+
+**[Download TT609 for ARM64](https://github.com/TTplugs/TT609/releases/download/s2400-cpu1/TT609-S2400-CPU1-ARM64.zip)**
+
+The compressor reuses gain and sidechain filter calculations while their inputs stay fixed. Rapid automation can reduce the savings.
+
+The ARM64 builds matched the previous release bit for bit in the audio tests at 44.1 and 48 kHz under QEMU. Actual CPU savings depend on the project and have not been measured on the S2400 DSP card.
+
 ## Build and install
 
 On ARM64 Linux, install GNU Make, GCC, G++, pkg-config and the LV2 development headers. Run the following command from a clean checkout.

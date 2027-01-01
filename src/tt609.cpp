@@ -317,6 +317,9 @@ static void run(LV2_Handle instance, const uint32_t sample_count) {
         self->limit_active = static_cast<float>(limit_enable);
     }
 
+    // Each cache key is the exact argument used by the original curve.
+    float last_in=0, last_out=0, last_makeup=0, last_hp=0;
+    float in_gain=1, out_gain=1, makeup_gain=1, hpf_a=0;
     for (uint32_t i = 0; i < sample_count; ++i) {
         self->input_trim_db_cur += (in_trim_target - self->input_trim_db_cur) * param_smooth;
         self->comp_threshold_dbu_cur += (comp_threshold_target - self->comp_threshold_dbu_cur) * param_smooth;
@@ -330,9 +333,12 @@ static void run(LV2_Handle instance, const uint32_t sample_count) {
         self->limit_active = approach(self->limit_active, limit_enable, crossfade);
         self->output_trim_db_cur += (out_trim_target - self->output_trim_db_cur) * param_smooth;
 
-        const float in_gain = db_to_gain(self->input_trim_db_cur);
-        const float out_gain = db_to_gain(self->output_trim_db_cur);
-        const float makeup_gain = db_to_gain(self->comp_makeup_db_cur * self->comp_active);
+        if (!i || self->input_trim_db_cur != last_in)
+            in_gain = db_to_gain(last_in = self->input_trim_db_cur);
+        if (!i || self->output_trim_db_cur != last_out)
+            out_gain = db_to_gain(last_out = self->output_trim_db_cur);
+        const float makeup = self->comp_makeup_db_cur * self->comp_active;
+        if (!i || makeup != last_makeup) makeup_gain = db_to_gain(last_makeup = makeup);
         const float link = clampf(self->stereo_link_cur, 0.0f, 1.0f);
 
         const float dry_l = sanitize(in_l[i], 0.0f);
@@ -340,7 +346,10 @@ static void run(LV2_Handle instance, const uint32_t sample_count) {
         float x_l = zap_denormal(dry_l * in_gain);
         float x_r = zap_denormal(dry_r * in_gain);
 
-        const float hpf_a = std::exp(-two_pi * self->sc_hpf_hz_cur * sr_inv);
+        if (!i || self->sc_hpf_hz_cur != last_hp) {
+            last_hp = self->sc_hpf_hz_cur;
+            hpf_a = std::exp(-two_pi * last_hp * sr_inv);
+        }
         self->sc_lp_user_l += (1.0f - hpf_a) * (x_l - self->sc_lp_user_l);
         self->sc_lp_user_r += (1.0f - hpf_a) * (x_r - self->sc_lp_user_r);
         float sc_l = x_l - self->sc_lp_user_l;
